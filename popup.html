@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Export Cookie JSON for Puppeteer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body data-theme="light">
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img class="brand__logo" src="icons/icon128.png" alt="" width="36" height="36" aria-hidden="true">
+        <div class="brand__meta">
+          <h1 class="brand__title">Cookie JSON Export</h1>
+          <p class="brand__subtitle">Puppeteer / Playwright ready</p>
+        </div>
+      </div>
+      <button id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+        <svg class="icon-light" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-dark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <section class="warning" id="securityWarning" role="note">
+      <div class="warning__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <div class="warning__body">
+        <strong>Handle with care.</strong>
+        Cookies can include session IDs and auth tokens. If leaked, an attacker can hijack the account. Treat the exported file like a password.
+      </div>
+    </section>
+
+    <section class="domain-bar">
+      <div class="domain-bar__icon">
+        <img id="favicon" src="" alt="" width="20" height="20"/>
+        <div class="domain-bar__fallback" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="domain-bar__meta">
+        <div class="domain-bar__domain" id="currentDomain">Loading...</div>
+        <div class="domain-bar__url" id="currentUrl"></div>
+      </div>
+    </section>
+
+    <section class="scope-row">
+      <div class="scope-row__label">Export scope</div>
+      <div class="scope-row__toggle">
+        <label class="seg-toggle">
+          <input type="radio" name="scope" value="current" checked>
+          <span>Current site</span>
+        </label>
+        <label class="seg-toggle">
+          <input type="radio" name="scope" value="all">
+          <span>All cookies</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="stats" id="stats">
+      <div class="stat">
+        <div class="stat__value" id="statTotal">—</div>
+        <div class="stat__label">Total</div>
+      </div>
+      <div class="stat">
+        <div class="stat__value" id="statSecure">—</div>
+        <div class="stat__label">Secure</div>
+      </div>
+      <div class="stat">
+        <div class="stat__value" id="statHttpOnly">—</div>
+        <div class="stat__label">HttpOnly</div>
+      </div>
+      <div class="stat">
+        <div class="stat__value" id="statSession">—</div>
+        <div class="stat__label">Session</div>
+      </div>
+    </section>
+
+    <section class="format-card">
+      <label class="format-card__label" for="formatSelect">Output format</label>
+      <div class="dropdown dropdown--full" id="formatDropdown">
+        <button class="dropdown__btn dropdown__btn--full" id="formatBtn" type="button" aria-haspopup="menu" aria-expanded="false">
+          <div class="dropdown__btn-meta">
+            <span id="formatBtnLabel">Puppeteer</span>
+            <small id="formatBtnHint">page.setCookie()</small>
+          </div>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="dropdown__menu dropdown__menu--full" id="formatMenu" role="menu">
+          <li role="menuitem" data-format="puppeteer" data-hint="page.setCookie()">
+            <span class="dropdown__title">Puppeteer</span>
+            <small>page.setCookie()</small>
+          </li>
+          <li role="menuitem" data-format="playwright" data-hint="context.addCookies()">
+            <span class="dropdown__title">Playwright</span>
+            <small>context.addCookies()</small>
+          </li>
+          <li role="menuitem" data-format="editthiscookie" data-hint="EditThisCookie JSON">
+            <span class="dropdown__title">EditThisCookie</span>
+            <small>JSON</small>
+          </li>
+          <li role="menuitem" data-format="netscape" data-hint="cookies.txt for curl / yt-dlp">
+            <span class="dropdown__title">Netscape</span>
+            <small>cookies.txt</small>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="action">
+      <div class="action__hint" id="actionHint">
+        <div class="spinner spinner--sm"></div>
+        <span>Reading cookies...</span>
+      </div>
+      <button id="downloadBtn" class="primary-btn primary-btn--lg" type="button" disabled>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Export JSON
+      </button>
+      <p class="action__note">
+        Cookie values are never displayed in this popup. They are written directly to the downloaded file.
+      </p>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

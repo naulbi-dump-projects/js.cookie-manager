@@ -199,13 +199,26 @@ async function refreshCookies() {
 
 async function fetchCookies() {
   if (state.scope === "all") {
+    // In split incognito context, getAll({}) returns only incognito cookies
     return await chrome.cookies.getAll({});
   }
   if (!state.tab?.url) return [];
-  const fromUrl = await chrome.cookies.getAll({ url: state.tab.url });
-  const fromDomain = state.domain
-    ? await chrome.cookies.getAll({ domain: state.domain })
-    : [];
+
+  // Use storeId from the tab to get cookies from the correct cookie store
+  const storeId = state.tab.cookieStoreId;
+  const params = { url: state.tab.url };
+  if (storeId) params.storeId = storeId;
+
+  const fromUrl = await chrome.cookies.getAll(params);
+
+  // Also get cookies by domain if we have one
+  let fromDomain = [];
+  if (state.domain) {
+    const domainParams = { domain: state.domain };
+    if (storeId) domainParams.storeId = storeId;
+    fromDomain = await chrome.cookies.getAll(domainParams);
+  }
+
   const seen = new Set();
   const merged = [];
   for (const c of [...fromUrl, ...fromDomain]) {

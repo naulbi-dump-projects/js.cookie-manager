@@ -21,12 +21,11 @@
       "32": "icons/icon32.png",
       "48": "icons/icon48.png"
    },
-   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtzsM0kd71iqjdai3ykNPv/J3QqvLfzmcQ7yunjv2/HYww+Xlj6K+aKQhBk8LE0mCXlFOtRP6tLskrfq4LD1/sYnPRGp6TA7hcEWUMflThtRAjCG14a2DujqZNXD6EZwqjxOWuJ0l+nDPs8FvRYSULx2iu7riOTjeg9R/IpFj3mCpYburY7jb0x0tXK9xOFItLVzhV4B36ZieL35BoCTaVHboa1uVAE4UdGxw9c7/OqWv6OcQuIf8nCjZtVstdJPP5NRGEVMyjfm6xLdH6hvjWzhwLw7aaVYrk6oJR7zfFPbVShILLqhkcDT07XrxeFa6BO7+WWUQ7MCIhmfjKQu2eQIDAQAB",
+   "incognito": "split",
    "manifest_version": 3,
    "minimum_chrome_version": "100",
    "name": "Cookie JSON Export — Puppeteer & Playwright",
    "permissions": [ "cookies", "storage", "downloads", "favicon" ],
    "short_name": "Cookie JSON Export",
-   "update_url": "https://clients2.google.com/service/update2/crx",
    "version": "1.0.0"
 }

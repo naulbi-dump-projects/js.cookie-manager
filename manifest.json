@@ -1,31 +1,31 @@
 {
-   "action": {
-      "default_icon": {
-         "128": "icons/icon128.png",
-         "16": "icons/icon16.png",
-         "32": "icons/icon32.png",
-         "48": "icons/icon48.png"
-      },
-      "default_popup": "popup.html",
-      "default_title": "Export Cookies as JSON"
-   },
-   "background": {
-      "service_worker": "background.js",
-      "type": "module"
-   },
-   "description": "Export browser cookies as JSON for Puppeteer (setCookie), Playwright (addCookies), EditThisCookie, or Netscape cookies.txt.",
-   "host_permissions": [ "\u003Call_urls>" ],
-   "icons": {
+  "action": {
+    "default_icon": {
       "128": "icons/icon128.png",
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
       "48": "icons/icon48.png"
-   },
-   "incognito": "split",
-   "manifest_version": 3,
-   "minimum_chrome_version": "100",
-   "name": "Cookie JSON Export — Puppeteer & Playwright",
-   "permissions": [ "cookies", "storage", "downloads", "favicon" ],
-   "short_name": "Cookie JSON Export",
-   "version": "1.0.0"
+    },
+    "default_popup": "popup.html",
+    "default_title": "Incognito Cookie Manager"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "description": "Export and import all cookies from incognito session. Supports Puppeteer, Playwright, EditThisCookie, and Netscape formats.",
+  "host_permissions": ["<all_urls>"],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  },
+  "incognito": "split",
+  "manifest_version": 3,
+  "minimum_chrome_version": "100",
+  "name": "Incognito Cookie Manager",
+  "permissions": ["cookies", "storage", "downloads", "favicon"],
+  "short_name": "Cookie Manager",
+  "version": "1.0.0"
 }

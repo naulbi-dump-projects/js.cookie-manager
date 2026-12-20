@@ -45,6 +45,7 @@
       </button>
     </section>
 
+    <main class="panel-scroll">
     <!-- ==================== EXPORT PANEL ==================== -->
     <div id="panelExport" class="panel panel--active">
 
@@ -98,27 +99,27 @@
       <section class="format-card">
         <label class="format-card__label">Output format</label>
         <div class="dropdown dropdown--full" id="formatDropdown">
-          <button class="dropdown__btn dropdown__btn--full" id="formatBtn" type="button" aria-haspopup="menu" aria-expanded="false">
+          <button class="dropdown__btn dropdown__btn--full" id="formatBtn" type="button" aria-controls="formatMenu" aria-haspopup="menu" aria-expanded="false">
             <div class="dropdown__btn-meta">
               <span id="formatBtnLabel">Puppeteer</span>
               <small id="formatBtnHint">page.setCookie()</small>
             </div>
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </button>
-          <ul class="dropdown__menu dropdown__menu--full" id="formatMenu" role="menu">
-            <li role="menuitem" data-format="puppeteer" data-hint="page.setCookie()">
+          <ul class="dropdown__menu dropdown__menu--full" id="formatMenu" role="menu" aria-label="Output format">
+            <li role="menuitemradio" tabindex="-1" aria-checked="false" data-format="puppeteer" data-hint="page.setCookie()">
               <span class="dropdown__title">Puppeteer</span>
               <small>page.setCookie()</small>
             </li>
-            <li role="menuitem" data-format="playwright" data-hint="context.addCookies()">
+            <li role="menuitemradio" tabindex="-1" aria-checked="false" data-format="playwright" data-hint="context.addCookies()">
               <span class="dropdown__title">Playwright</span>
               <small>context.addCookies()</small>
             </li>
-            <li role="menuitem" data-format="editthiscookie" data-hint="EditThisCookie JSON">
+            <li role="menuitemradio" tabindex="-1" aria-checked="false" data-format="editthiscookie" data-hint="EditThisCookie JSON">
               <span class="dropdown__title">EditThisCookie</span>
               <small>JSON</small>
             </li>
-            <li role="menuitem" data-format="netscape" data-hint="cookies.txt for curl / yt-dlp">
+            <li role="menuitemradio" tabindex="-1" aria-checked="false" data-format="netscape" data-hint="cookies.txt for curl / yt-dlp">
               <span class="dropdown__title">Netscape</span>
               <small>cookies.txt</small>
             </li>
@@ -229,9 +230,9 @@
         <p class="action__note">Cookies are set directly via the browser API. No data leaves your machine.</p>
       </section>
     </div>
+    </main>
+    <div class="toast" id="toast" role="status" aria-atomic="true"></div>
   </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="popup.js" type="module"></script>
 </body>

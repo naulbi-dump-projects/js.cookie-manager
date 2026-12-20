@@ -1,3 +1,5 @@
+import { bindChoiceMenu, createStatus } from "./popup-ui.js";
+
 // Incognito Cookie Manager — popup logic.
 // Uses "incognito": "split" — runs separately in incognito context.
 // cookies.getAll({}) returns only cookies from the current context (incognito).
@@ -154,27 +156,9 @@ function wireEvents() {
   // Export: download
   els.downloadBtn.addEventListener("click", () => downloadFile());
 
-  // Export: format dropdown
-  els.formatBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const open = els.formatDropdown.classList.toggle("dropdown--open");
-    els.formatBtn.setAttribute("aria-expanded", String(open));
-  });
-
-  els.formatMenu.addEventListener("click", (e) => {
-    const li = e.target.closest("li[data-format]");
-    if (!li) return;
-    applyFormat(li.dataset.format);
-    savePreference("format", li.dataset.format);
-    closeFormatDropdown();
-  });
-
-  document.addEventListener("click", (e) => {
-    if (!els.formatDropdown.contains(e.target)) closeFormatDropdown();
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeFormatDropdown();
+  bindChoiceMenu(els.formatDropdown, els.formatBtn, els.formatMenu, (item) => {
+    applyFormat(item.dataset.format);
+    savePreference("format", item.dataset.format);
   });
 
   // Import: dropzone
@@ -207,11 +191,6 @@ function switchMode(mode) {
   if (mode === "export") refreshCookies();
 }
 
-function closeFormatDropdown() {
-  els.formatDropdown.classList.remove("dropdown--open");
-  els.formatBtn.setAttribute("aria-expanded", "false");
-}
-
 function applyTheme(theme) {
   state.theme = theme;
   els.body.dataset.theme = theme;
@@ -223,7 +202,7 @@ function applyFormat(format) {
   els.formatBtnLabel.textContent = meta.label;
   els.formatBtnHint.textContent = meta.hint;
   Array.from(els.formatMenu.querySelectorAll("li")).forEach((li) => {
-    li.setAttribute("aria-selected", String(li.dataset.format === format));
+    li.setAttribute("aria-checked", String(li.dataset.format === format));
   });
 }
 
@@ -692,17 +671,7 @@ function updateProgress(done, total) {
 // Toast
 // ---------------------------------------------------------------------------
 
-let toastTimer = null;
-function toast(message, kind = "default") {
-  els.toast.textContent = message;
-  els.toast.className = "toast toast--show";
-  if (kind === "success") els.toast.classList.add("toast--success");
-  if (kind === "error") els.toast.classList.add("toast--error");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    els.toast.classList.remove("toast--show");
-  }, 2200);
-}
+const toast = createStatus(els.toast);
 
 // ---------------------------------------------------------------------------
 // Start

@@ -58,9 +58,7 @@ html, body {
 
 body {
   width: 400px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  max-height: 580px;
+  max-width: 100%;
 }
 
 button { font-family: inherit; font-size: inherit; color: inherit; cursor: pointer; }
@@ -69,8 +67,17 @@ input { font-family: inherit; }
 .app {
   display: flex;
   flex-direction: column;
+  max-height: min(580px, 100vh);
   background: var(--bg);
 }
+
+/* Only the active panel scrolls; controls and feedback never share an overlay. */
+.panel-scroll {
+  min-height: 0;
+  overflow: auto;
+}
+
+.header, .mode-tabs { flex: none; }
 
 /* Header */
 .header {
@@ -80,9 +87,6 @@ input { font-family: inherit; }
   padding: 14px 16px 12px;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
-  position: sticky;
-  top: 0;
-  z-index: 10;
 }
 
 .brand {
@@ -147,9 +151,6 @@ input { font-family: inherit; }
   display: flex;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
-  position: sticky;
-  top: 62px;
-  z-index: 9;
 }
 
 .mode-tab {
@@ -374,19 +375,15 @@ input { font-family: inherit; }
 }
 
 .dropdown__menu {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  min-width: 200px;
+  min-width: 0;
   list-style: none;
-  margin: 0;
+  margin: 4px 0 0;
   padding: 4px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
   display: none;
-  z-index: 50;
 }
 
 .dropdown__menu--full { width: 100%; min-width: 0; }
@@ -415,11 +412,11 @@ input { font-family: inherit; }
 
 .dropdown__menu li:hover { background: var(--bg-elev); }
 
-.dropdown__menu li[aria-selected="true"] {
+.dropdown__menu li[aria-checked="true"] {
   background: var(--primary-soft);
 }
 
-.dropdown__menu li[aria-selected="true"] .dropdown__title { color: var(--primary); }
+.dropdown__menu li[aria-checked="true"] .dropdown__title { color: var(--primary); }
 
 /* Action area */
 .action {
@@ -641,31 +638,35 @@ input { font-family: inherit; }
   white-space: nowrap;
 }
 
-/* Toast */
+/* Feedback is a sibling of the scrollport, not an overlay. */
 .toast {
-  position: fixed;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%) translateY(120%);
-  background: var(--text);
-  color: var(--bg);
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-size: 12px;
+  flex: none;
+  min-width: 0;
+  max-height: min(7em, 25vh);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  background: var(--bg-elev);
   font-weight: 500;
-  box-shadow: var(--shadow-lg);
-  pointer-events: none;
-  opacity: 0;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
-  z-index: 200;
-  white-space: nowrap;
-  max-width: 90%;
+  font-size: 12px;
 }
 
-.toast--show {
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;
+.toast:not(:empty) {
+  padding: 8px 14px;
+  border-top: 1px solid var(--border);
+  border-inline-start: 4px solid var(--primary);
 }
 
-.toast--success { background: var(--success); color: white; }
-.toast--error { background: var(--danger); color: white; }
+.toast[data-kind="success"] { border-inline-start-color: var(--success); }
+.toast[data-kind="error"] { border-inline-start-color: var(--danger); }
+
+.dropdown__menu li:focus-visible,
+.seg-toggle input:focus-visible + span {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+@media (max-width: 320px) {
+  .scope-row { flex-wrap: wrap; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "popup-presentation-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test popup-ui.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

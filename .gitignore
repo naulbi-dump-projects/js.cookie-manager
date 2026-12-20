@@ -1,3 +1,4 @@
 _metadata/
 *.crx
 *.pem
+/tests/node_modules/
